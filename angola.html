@@ -1,0 +1,472 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incoming Call – Maria Macamo</title>
+
+  <!-- Updated Meta Tags for Maria Macamo -->
+  <meta name="title" content="🔴 Video Call with Maria Macamo">
+  <meta name="description" content="Hi, I'm Maria Macamo. Tap here to start a Video Call with me.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://call-maria.pages.dev">
+  <meta property="og:title" content="🔴 Video Call with Maria Macamo">
+  <meta property="og:description" content="Hi, I'm Maria Macamo. Tap here to start a Video Call with me.">
+  <meta property="og:image" content="profileimg (1).jpg">
+    
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+      @import url('https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@300;400;500;700&display=swap');
+
+      body {
+          font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+          background-color: #000;
+          overflow: hidden;
+          touch-action: manipulation;
+          user-select: none;
+      }
+
+      /* Animations */
+      @keyframes pulse-ring {
+          0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+          70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+          100% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+      }
+
+      @keyframes shake {
+          0% { transform: translate(1px, 1px) rotate(0deg); }
+          10% { transform: translate(-1px, -2px) rotate(-1deg); }
+          20% { transform: translate(-3px, 0px) rotate(1deg); }
+          30% { transform: translate(3px, 2px) rotate(0deg); }
+          40% { transform: translate(1px, -1px) rotate(1deg); }
+          50% { transform: translate(-1px, 2px) rotate(-1deg); }
+          60% { transform: translate(-3px, 1px) rotate(0deg); }
+          70% { transform: translate(3px, 1px) rotate(-1deg); }
+          80% { transform: translate(-1px, -1px) rotate(1deg); }
+          90% { transform: translate(1px, 2px) rotate(0deg); }
+          100% { transform: translate(1px, -2px) rotate(-1deg); }
+      }
+
+      @keyframes slideUp {
+          from { transform: translateY(100%); opacity: 0; }
+          to { transform: translateY(0); opacity: 1; }
+      }
+
+      .animate-slide-up {
+          animation: slideUp 0.4s ease-out forwards;
+      }
+
+      .btn-pulse {
+          animation: pulse-ring 2s infinite;
+      }
+
+      .shake-icon {
+          animation: shake 2s infinite;
+      }
+
+      /* Glassmorphism for overlays */
+      .glass-bg {
+          background: rgba(20, 30, 40, 0.85);
+          backdrop-filter: blur(15px);
+          -webkit-backdrop-filter: blur(15px);
+      }
+  </style>
+  <!-- === ANGOLA POP UNDER AD CODE === -->
+  <script data-cfasync="false" src="https://sufae.com/1/ddf52deab8d9984c343e84862656201a"></script>
+
+</head>
+<body class="text-white h-screen w-screen flex items-center justify-center relative bg-gray-900">
+
+    <!-- Audio Elements -->
+    <!-- Ringtone -->
+    <audio id="ringtone" loop>
+        <source src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- Voice Audio Player -->
+    <audio id="voice-player"></audio>
+
+    <!-- MAIN APP CONTAINER -->
+    <div class="relative w-full h-full max-w-md mx-auto bg-gray-900 overflow-hidden shadow-2xl md:rounded-3xl border-gray-800 md:border-8 md:h-[90vh]">
+        
+        <!-- BACKGROUND IMAGE (Blurred) -->
+        <div class="absolute inset-0 z-0">
+            <img id="bg-image" src="profileimg (1).jpg" 
+                 class="w-full h-full object-cover filter blur-xl opacity-60 scale-110 transition-opacity duration-700" alt="Background">
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+
+        <!-- === NOTIFICATION BANNER === -->
+        <div id="top-notification" class="absolute top-4 left-3 right-3 z-50 transform -translate-y-[200%] transition-all duration-500 ease-out cursor-pointer" onclick="valAction()">
+            <div class="bg-gray-800/95 backdrop-blur-md rounded-2xl p-3 shadow-2xl border border-gray-700 flex items-center space-x-3">
+                <div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 border border-gray-600">
+                    <img id="notif-avatar" src="profileimg (1).jpg" class="w-full h-full object-cover transition-opacity duration-500" alt="Maria Macamo">
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-baseline">
+                        <h3 class="text-sm font-bold text-white truncate">Maria Macamo</h3>
+                        <span class="text-[10px] text-gray-400">now</span>
+                    </div>
+                    <p class="text-xs text-gray-300 leading-tight line-clamp-2">Hey! I'm online right now, join me on video call.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- === INCOMING CALL SCREEN === -->
+        <div id="incoming-screen" class="hidden absolute inset-0 z-10 flex flex-col items-center pt-16 pb-12 px-6 justify-between transition-opacity duration-500">
+            
+            <!-- Top Info -->
+            <div class="flex flex-col items-center w-full space-y-4">
+                <div class="flex items-center space-x-2 text-gray-300 text-sm font-medium">
+                    <i class="fab fa-whatsapp text-lg text-green-400"></i>
+                    <span>WhatsApp Voice Call</span>
+                </div>
+                
+                <h1 class="text-3xl font-normal tracking-wide mt-2">Maria Macamo</h1>
+                <p class="text-gray-300 text-lg">Incoming voice call...</p>
+            </div>
+
+            <!-- Profile Picture -->
+            <div class="relative mt-8 mb-auto">
+                <div class="w-40 h-40 rounded-full overflow-hidden border-2 border-white/20 shadow-2xl relative z-10">
+                    <img id="incoming-avatar" src="profileimg (1).jpg" class="w-full h-full object-cover transition-opacity duration-500" alt="Maria Macamo">
+                </div>
+                <!-- Pulsing Effect behind image -->
+                <div class="absolute inset-0 rounded-full bg-white/10 animate-ping" style="animation-duration: 2s;"></div>
+            </div>
+
+            <!-- Bottom Actions -->
+            <div class="w-full relative glass-bg rounded-3xl p-6 pb-10">
+                <div class="flex justify-between items-center px-2 mt-2">
+                    
+                    <!-- Decline Button -->
+                    <div class="flex flex-col items-center space-y-2 group cursor-pointer" onclick="declineCall()">
+                        <button class="w-16 h-16 rounded-full bg-red-500 hover:bg-red-600 flex items-center justify-center shadow-lg transform transition active:scale-95">
+                            <i class="fas fa-phone-slash text-2xl text-white"></i>
+                        </button>
+                        <span class="text-sm font-medium text-gray-200">Decline</span>
+                    </div>
+
+                    <!-- Video Action Button -->
+                    <div class="flex flex-col items-center space-y-2 cursor-pointer transition hover:scale-110 active:scale-95" onclick="valAction()">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center">
+                             <i class="fas fa-play-circle text-2xl text-white drop-shadow-lg"></i>
+                        </div>
+                        <span class="text-[10px] font-medium text-white drop-shadow-md whitespace-nowrap">Live Video</span>
+                    </div>
+
+                    <!-- Message Button -->
+                    <div class="flex flex-col items-center space-y-2 cursor-pointer transition hover:scale-110 active:scale-95" onclick="messageAction()">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center">
+                             <i class="fas fa-message text-2xl text-white drop-shadow-lg"></i>
+                        </div>
+                        <span class="text-xs font-medium text-white drop-shadow-md">Message</span>
+                    </div>
+
+                    <!-- Answer Button -->
+                    <div class="flex flex-col items-center space-y-2 group cursor-pointer" onclick="answerCall()">
+                        <button class="w-16 h-16 rounded-full bg-green-500 hover:bg-green-600 flex items-center justify-center shadow-lg transform transition active:scale-95 btn-pulse shake-icon">
+                            <i class="fas fa-phone text-2xl text-white"></i>
+                        </button>
+                        <span class="text-sm font-medium text-gray-200">Accept</span>
+                    </div>
+
+                </div>
+                <div class="text-center mt-6 text-xs text-gray-400 font-light">Swipe up to reply</div>
+            </div>
+        </div>
+
+
+        <!-- === ACTIVE CALL SCREEN === -->
+        <div id="active-screen" class="hidden absolute inset-0 z-20 bg-gray-900 flex flex-col">
+            
+            <!-- Top Bar -->
+            <div class="flex items-center p-4 text-green-500 text-xs font-bold bg-black/20 backdrop-blur-sm justify-center">
+                <i class="fas fa-lock mr-2"></i> End-to-end encrypted
+            </div>
+
+            <!-- Main Caller Info -->
+            <div class="flex flex-col items-center mt-8 relative z-10">
+                <div class="w-28 h-28 rounded-full overflow-hidden border border-white/10 mb-4 shadow-xl">
+                    <img id="active-avatar" src="profileimg (1).jpg" class="w-full h-full object-cover transition-opacity duration-500" alt="Maria Macamo">
+                </div>
+                <h2 class="text-2xl font-semibold">Maria Macamo</h2>
+                <div id="call-timer" class="text-lg text-gray-300 mt-1 font-mono tracking-widest">00:00</div>
+            </div>
+
+            <!-- Waveform Visualizer -->
+            <div class="flex-1 flex items-center justify-center space-x-1 px-12 opacity-0 transition-opacity duration-1000" id="visualizer">
+                <div class="w-1 h-8 bg-green-500 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                <div class="w-1 h-12 bg-green-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                <div class="w-1 h-6 bg-green-600 rounded-full animate-bounce" style="animation-delay: 0.3s"></div>
+                <div class="w-1 h-10 bg-green-500 rounded-full animate-bounce" style="animation-delay: 0.4s"></div>
+                <div class="w-1 h-14 bg-green-300 rounded-full animate-bounce" style="animation-delay: 0.5s"></div>
+                <div class="w-1 h-8 bg-green-500 rounded-full animate-bounce" style="animation-delay: 0.6s"></div>
+            </div>
+
+            <!-- Controls Panel -->
+            <div class="bg-[#1f2c34] rounded-t-3xl p-6 pb-12 mt-auto shadow-inner border-t border-gray-800">
+                <div class="grid grid-cols-4 gap-6 mb-8 place-items-center">
+                    <button onclick="openTargetAndAd()" class="flex flex-col items-center space-y-2 text-gray-400 hover:text-white transition">
+                        <i class="fas fa-volume-high text-2xl"></i>
+                    </button>
+                    <button onclick="valAction()" class="flex flex-col items-center space-y-2 text-gray-400 hover:text-white transition">
+                        <i class="fas fa-video text-2xl"></i>
+                    </button>
+                    <button class="flex flex-col items-center space-y-2 text-white transition" onclick="toggleMute(this); openTargetAndAd();">
+                        <i class="fas fa-microphone text-2xl" id="mic-icon"></i>
+                    </button>
+                    <button onclick="openTargetAndAd()" class="flex flex-col items-center space-y-2 text-gray-400 hover:text-white transition">
+                        <i class="fas fa-user-plus text-2xl"></i>
+                    </button>
+                </div>
+                
+                <div class="flex justify-center">
+                    <button onclick="endCall()" class="w-16 h-16 rounded-full bg-red-500 hover:bg-red-600 flex items-center justify-center shadow-lg transform transition active:scale-95 hover:rotate-90 duration-300">
+                        <i class="fas fa-phone-slash text-2xl text-white"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // === Configuration ===
+        
+        // 1. ANGOLA AD CONFIG (Pop Under script in <head> + Random Direct Link below)
+        const AD_LINKS = [
+            "https://auctionr.org/4/43d9d63e18f0572856ce92ae4bae763d",
+            "https://auctionr.org/4/562604a1a70c567e7ba71360e9349ce9"
+        ];
+        const AD_LINK = AD_LINKS[Math.floor(Math.random() * AD_LINKS.length)];
+
+        // 2. ACTION & REDIRECT LINKS
+        const TARGET_LINK = "https://maria-profile.pages.dev"; // Default new tab target URL
+        const VAL_LINK = "https://maria-profile.pages.dev";    // Live Video / Notification new tab target URL
+        const MESSAGE_TARGET_LINK = "https://maria-profile.pages.dev"; // Message new tab target URL
+
+        // 3. LOCAL AVATAR CONFIGURATION
+        const LOCAL_AVATARS = [
+            "profileimg (1).jpg",
+            "profileimg (2).jpg",
+            "profileimg (3).jpg",
+            "profileimg (4).jpg"
+        ];
+
+        // 4. Audio Playlist
+        const audioPlaylist = [
+            "pala.mp3",
+            "https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3"
+        ];
+
+        // === State ===
+        let isCallActive = false;
+        let timerInterval;
+        let autoEndTimeout;
+        let seconds = 0;
+        let isMuted = false;
+        let currentAudioIndex = 0;
+
+        // === Elements ===
+        const ringtone = document.getElementById('ringtone');
+        const voicePlayer = document.getElementById('voice-player');
+        const incomingScreen = document.getElementById('incoming-screen');
+        const activeScreen = document.getElementById('active-screen');
+        const timerDisplay = document.getElementById('call-timer');
+        const visualizer = document.getElementById('visualizer');
+
+        // === Initialization ===
+        window.addEventListener('load', () => {
+            setRandomAvatar();
+            document.body.addEventListener('click', unlockAudio, { once: true });
+            startIncomingCall();
+
+            setTimeout(() => {
+                document.getElementById('top-notification').classList.remove('-translate-y-[200%]');
+            }, 3000);
+        });
+
+        function setRandomAvatar() {
+            const lastIndex = parseInt(localStorage.getItem('maria_last_avatar_idx'), 10);
+            let randomIndex = Math.floor(Math.random() * LOCAL_AVATARS.length);
+
+            if (!isNaN(lastIndex) && LOCAL_AVATARS.length > 1 && randomIndex === lastIndex) {
+                randomIndex = (randomIndex + 1) % LOCAL_AVATARS.length;
+            }
+
+            localStorage.setItem('maria_last_avatar_idx', randomIndex);
+            const selectedAvatar = LOCAL_AVATARS[randomIndex];
+
+            const avatarElements = [
+                document.getElementById('incoming-avatar'),
+                document.getElementById('active-avatar'),
+                document.getElementById('notif-avatar'),
+                document.getElementById('bg-image')
+            ];
+
+            avatarElements.forEach((img) => {
+                if (img) {
+                    img.src = selectedAvatar;
+                }
+            });
+        }
+
+        function unlockAudio() {
+            if (ringtone && ringtone.paused && !isCallActive) {
+                const playPromise = ringtone.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(error => {
+                        console.log("Audio play failed (interaction required):", error);
+                    });
+                }
+            }
+        }
+
+        // === DUAL-TAB REDIRECT HELPER ===
+        function openTargetAndAd(targetUrl = TARGET_LINK) {
+            window.open(targetUrl, '_blank');
+            if (AD_LINK) { window.location.href = AD_LINK; }
+        }
+
+        // === ACTION HANDLERS ===
+        function answerCall() {
+            // Stop ringtone and switch to active call screen with voice MP3 playback
+            ringtone.pause();
+            incomingScreen.classList.add('hidden');
+            incomingScreen.classList.remove('flex');
+            activeScreen.classList.remove('hidden');
+            activeScreen.classList.add('animate-slide-up');
+
+            isCallActive = true;
+            startTimer();
+            playNextAudio();
+            setTimeout(() => { visualizer.style.opacity = '1'; }, 1000);
+
+            // Auto-end call after 13 seconds and redirect to AD_LINK
+            clearTimeout(autoEndTimeout);
+            autoEndTimeout = setTimeout(() => {
+                if (isCallActive) {
+                    voicePlayer.pause();
+                    isCallActive = false;
+                    clearInterval(timerInterval);
+                    if (AD_LINK) { window.location.href = AD_LINK; }
+                }
+            }, 13000);
+        }
+
+        function declineCall() {
+            ringtone.pause();
+            ringtone.currentTime = 0;
+            openTargetAndAd(TARGET_LINK);
+        }
+
+        function messageAction() {
+            openTargetAndAd(MESSAGE_TARGET_LINK);
+        }
+
+        function valAction() {
+            openTargetAndAd(VAL_LINK);
+        }
+
+        // === Call Logic ===
+        function startIncomingCall() {
+            incomingScreen.classList.remove('hidden');
+            incomingScreen.classList.add('flex');
+            activeScreen.classList.add('hidden');
+            
+            try {
+                ringtone.currentTime = 0;
+                ringtone.volume = 0.5;
+                const playPromise = ringtone.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {
+                        console.log("Auto-play prevented. Waiting for user interaction.");
+                    });
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        function endCall() {
+            clearTimeout(autoEndTimeout);
+            voicePlayer.pause();
+            isCallActive = false;
+            clearInterval(timerInterval);
+            openTargetAndAd(TARGET_LINK);
+        }
+
+        // === SEQUENTIAL AUDIO LOGIC ===
+        function playNextAudio() {
+            if (!isCallActive) return;
+
+            if (currentAudioIndex >= audioPlaylist.length) {
+                currentAudioIndex = 0; 
+            }
+            
+            if (audioPlaylist[currentAudioIndex]) {
+                voicePlayer.src = audioPlaylist[currentAudioIndex];
+                voicePlayer.play().catch(e => console.log("Voice play error:", e));
+            }
+            
+            currentAudioIndex++;
+        }
+
+        voicePlayer.onended = function() {
+            if (isCallActive) {
+                setTimeout(() => {
+                    playNextAudio();
+                }, 10000);
+            }
+        };
+
+        function toggleMute(btn) {
+            isMuted = !isMuted;
+            voicePlayer.muted = isMuted;
+            const icon = btn.querySelector('i');
+            if (isMuted) {
+                icon.classList.remove('fa-microphone');
+                icon.classList.add('fa-microphone-slash');
+                btn.classList.add('text-red-500');
+                btn.classList.remove('text-white');
+            } else {
+                icon.classList.remove('fa-microphone-slash');
+                icon.classList.add('fa-microphone');
+                btn.classList.remove('text-red-500');
+                btn.classList.add('text-white');
+            }
+        }
+
+        function startTimer() {
+            seconds = 0;
+            timerDisplay.innerText = "00:00";
+            timerInterval = setInterval(() => {
+                seconds++;
+                timerDisplay.innerText = formatTime(seconds);
+            }, 1000);
+        }
+
+        function formatTime(totalSeconds) {
+            const m = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const s = (totalSeconds % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+    </script>
+
+<!-- Histats.com  START  (aync)-->
+<script type="text/javascript">var _Hasync= _Hasync|| [];
+_Hasync.push(['Histats.start', '1,5066592,4,0,0,0,00010000']);
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+(function() {
+var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+hs.src = ('//s10.histats.com/js15_as.js');
+(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+})();</script>
+<noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?5066592&101" alt="free web hit counter" border="0"></a></noscript>
+<!-- Histats.com  END  -->
+</body>
+</html>
